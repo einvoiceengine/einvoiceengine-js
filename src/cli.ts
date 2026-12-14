@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 /**
- * einv — command-line tool for the E-Invoicing API.
+ * einv — command-line tool for EInvoiceEngine.
  *
- *   einv validate <file…> [--rules 2026-11] [--lang de] [--json]
+ *   einv validate <file…> [--rules 2026-12] [--lang de] [--json]
+ *   einv parse <file>
  *   einv convert <file> --to cii|ubl|peppol-bis-billing|zugferd-facturx [--out file]
  *   einv compare <a> <b>
  *   einv explain <rule-id>
  *   einv testdata --target xrechnung-ubl [--case name…] [--out dir]
- *   einv ci <folder> [--rules 2026-11] [--baseline file] [--update-baseline]
- *   einv ci --test-set <id> [--rules 2026-11] [--compare-rules latest]
+ *   einv ci <folder> [--rules 2026-12] [--baseline file] [--update-baseline]
+ *   einv ci --test-set <id> [--rules 2026-12] [--compare-rules latest]
  *   einv formats
  *
  * Environment: EINV_KEY (required), EINV_BASE (default https://einvoiceengine.com).
@@ -35,7 +36,7 @@ const flag = (n: string) => flags[n]?.[0];
 
 function usage(msg?: string): never {
   if (msg) console.error(msg);
-  console.error(readFileSync(new URL(import.meta.url)).toString().split("\n").slice(2, 16).map((l) => l.replace(/^ \* ?/, "")).join("\n"));
+  console.error(readFileSync(new URL(import.meta.url)).toString().split("\n").slice(2, 17).map((l) => l.replace(/^ \* ?/, "")).join("\n"));
   process.exit(2);
 }
 
@@ -68,6 +69,12 @@ async function main(): Promise<number> {
         }
       }
       return failed ? 1 : 0;
+    }
+    case "parse": {
+      const [file] = positional;
+      if (!file) usage("einv parse <file>");
+      console.log(JSON.stringify(await client.parse(readFileSync(file)), null, 2));
+      return 0;
     }
     case "convert": {
       const [file] = positional;

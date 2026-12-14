@@ -1,7 +1,7 @@
 {
   "name": "@einvoiceengine/sdk",
-  "version": "0.1.1",
-  "description": "TypeScript client and command-line tool for the E-Invoicing API (no runtime dependencies)",
+  "version": "0.1.2",
+  "description": "TypeScript client and command-line tool for EInvoiceEngine (no runtime dependencies)",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -24,11 +24,13 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json && vitest run"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "typescript": "~5.9.3"
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.0"
   },
   "license": "MIT",
   "homepage": "https://einvoiceengine.com/docs/sdk",
